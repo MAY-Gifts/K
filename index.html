@@ -3,176 +3,57 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101612">
-  <meta name="description" content="KOASTA iDevice Web — a browser-first legacy iOS device information and maintenance workspace.">
-  <title>KOASTA iDevice Web</title>
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="KOASTA iDevice — Safari-first legacy iOS compatibility workspace.">
+  <title>KOASTA iDevice</title>
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="/" aria-label="KOASTA iDevice Web home">
-      <span class="mark">K</span>
-      <span>KOASTA <b>iDevice Web</b></span>
-    </a>
-    <span class="version">V1.4 · INSTALLATION PLANNER</span>
-  </header>
+  <main class="shell">
+    <header class="brand">
+      <div class="wordmark">KOASTA</div>
+      <div class="byline">by KOASTA TECHNOLOGIES</div>
+    </header>
 
-  <main>
-    <section class="hero">
-      <p class="eyebrow">LEGACY iOS TOOLKIT</p>
-      <h1>Your device.<br><span>Your workflow.</span></h1>
-      <p class="intro">A browser-first workspace for identifying legacy Apple devices, checking firmware details and guiding supported maintenance workflows.</p>
-      <div class="status-line"><span class="pulse"></span> Browser workspace online</div>
+    <section class="intro">
+      <p class="compat">iOS 8.0–9.3.6 · 32-bit devices</p>
+      <h1>iDevice Web</h1>
+      <p class="authors">A Safari-first legacy iOS research project</p>
+      <div class="build"><span class="online"></span> BUILD <b>8a7b36d-K</b></div>
     </section>
 
-    <section class="panel environment-panel" aria-labelledby="environment-heading">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">01 / SAFARI ENVIRONMENT</p>
-          <h2 id="environment-heading">What can this browser see?</h2>
-        </div>
-        <button id="rescan" class="quiet-button" type="button">Scan again ↻</button>
-      </div>
-      <p class="panel-intro">This check runs locally in Safari. It does not install anything or send device information to a server.</p>
-      <dl class="environment-list">
-        <div><dt>Device family</dt><dd id="detected-device">Checking…</dd></div>
-        <div><dt>Operating system</dt><dd id="detected-ios">Checking…</dd></div>
-        <div><dt>Browser</dt><dd id="detected-browser">Checking…</dd></div>
-        <div><dt>Screen size</dt><dd id="detected-screen">Checking…</dd></div>
-        <div><dt>Hardware identifier</dt><dd class="unknown" id="detected-hardware">Not exposed by Safari</dd></div>
-      </dl>
-      <p class="privacy-note"><span class="privacy-icon">◎</span> Local-only check · No telemetry · No device changes</p>
-    </section>
-
-    <section class="panel device-panel" aria-labelledby="device-heading">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">02 / DEVICE PROFILE</p>
-          <h2 id="device-heading">Confirm your device</h2>
-        </div>
-        <span class="tag">User confirmed</span>
-      </div>
-      <p class="panel-intro">Safari can identify the iPad family and often the iOS version, but it cannot reliably read the exact model identifier. Confirm it below.</p>
-      <div class="fields">
-        <label for="device">Device model
-          <select id="device">
-            <option value="ipad21">iPad 2 Wi-Fi (iPad2,1)</option>
-            <option value="other">Other / not sure</option>
-          </select>
-        </label>
-        <label for="ios">iOS version
-          <select id="ios">
-            <option value="auto">Use detected version when available</option>
-            <option value="9.3.5">iOS 9.3.5</option>
-            <option value="9.3.6">iOS 9.3.6</option>
-            <option value="other">Other / not sure</option>
-          </select>
-        </label>
-      </div>
-      <button id="check" class="primary" type="button">Check compatibility <span>→</span></button>
-      <div id="result" class="result" role="status" aria-live="polite">
-        <span class="result-dot"></span>
-        <div><b>Awaiting compatibility check</b><p>Confirm your model and check the detected firmware details.</p></div>
+    <section class="run-area" aria-labelledby="run-title">
+      <p id="run-title" class="section-label">ON-DEVICE WORKSPACE</p>
+      <button id="run" class="run-button" type="button">Run</button>
+      <p class="hint">Open this page in Safari on your iOS device.</p>
+      <div id="status" class="status" role="status" aria-live="polite">
+        <span class="status-mark"></span>
+        <div><b>Ready</b><p>Browser check has not been started.</p></div>
       </div>
     </section>
 
-    <section class="panel hardware-panel" aria-labelledby="hardware-heading">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">03 / HARDWARE IDENTIFICATION</p>
-          <h2 id="hardware-heading">Target hardware profile</h2>
-        </div>
-        <span class="tag">A5 · 32-bit</span>
-      </div>
-      <div class="hardware-facts">
-        <div><span>Device</span><b>iPad 2 Wi-Fi</b></div>
-        <div><span>Model identifier</span><b>iPad2,1</b></div>
-        <div><span>Model number</span><b>A1395</b></div>
-        <div><span>Processor</span><b>Apple A5 · ARMv7</b></div>
-        <div><span>Target firmware</span><b>iOS 9.3.5</b></div>
-      </div>
-      <label class="confirm-line"><input id="confirm-hardware" type="checkbox"> I checked Settings → General → About and confirm this is my device.</label>
-      <p id="hardware-status" class="inline-status">Profile is a working assumption until you confirm it on the iPad.</p>
+    <section class="details">
+      <div class="detail-row"><span>Device</span><b id="device">Checking…</b></div>
+      <div class="detail-row"><span>iOS version</span><b id="ios">Checking…</b></div>
+      <div class="detail-row"><span>Browser</span><b id="browser">Checking…</b></div>
+      <div class="detail-row"><span>Compatibility</span><b id="compatibility">Not checked</b></div>
     </section>
 
-    <section class="panel engine-panel" aria-labelledby="engine-heading">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">04 / JAILBREAK ENGINE</p>
-          <h2 id="engine-heading">Phoenix V6 readiness</h2>
-        </div>
-        <span class="tag">Research match</span>
-      </div>
-      <p class="panel-intro">Phoenix is a semi-untethered jailbreak for supported 32-bit devices on iOS 9.3.5–9.3.6. This dashboard checks prerequisites; it does not contain or execute the Phoenix exploit.</p>
-      <div class="engine-steps">
-        <div><span class="step-state matched">✓</span><div><b>Device family</b><small>iPad 2 / A5 / 32-bit — supported target family</small></div></div>
-        <div><span class="step-state matched">✓</span><div><b>Firmware</b><small>iOS 9.3.5 — supported Phoenix firmware</small></div></div>
-        <div><span class="step-state pending">•</span><div><b>Signed Phoenix app</b><small>Not installed or verified on this iPad</small></div></div>
-        <div><span class="step-state pending">•</span><div><b>Installation signer</b><small>A valid signing route is still required</small></div></div>
-      </div>
-      <button id="engine-check" class="primary" type="button">Assess engine readiness <span>→</span></button>
-      <div id="engine-result" class="result" role="status" aria-live="polite">
-        <span class="result-dot"></span>
-        <div><b>Engine not installed</b><p>Compatibility is not the same as installation. No jailbreak has been attempted.</p></div>
-      </div>
-      <div class="source-links"><a href="https://phoenixpwn.com/" target="_blank" rel="noopener">Phoenix project ↗</a><a href="https://www.idownloadblog.com/2021/03/22/phoenix-jailbreak-for-ios-9-3-5-9-3-6-updated-to-v6-with-improvements/" target="_blank" rel="noopener">Phoenix V6 notes ↗</a></div>
+    <section class="changelog">
+      <h2>Changelog</h2>
+      <div class="change"><code>8a7b36d-K</code><span>Carbon-inspired Safari-first interface refresh</span></div>
+      <div class="change"><code>V1.4</code><span>Removed the Phoenix installation planner from the primary experience</span></div>
+      <div class="change"><code>V1.3</code><span>Added legacy device and firmware identification</span></div>
     </section>
 
-    <section class="panel install-panel" aria-labelledby="install-heading">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">05 / SIGNING + INSTALLATION</p>
-          <h2 id="install-heading">Choose an installation route</h2>
-        </div>
-        <span class="tag">Prerequisite planner</span>
-      </div>
-      <p class="panel-intro">This planner explains what each route requires. It does not download, sign, install, or launch Phoenix.</p>
-      <label for="install-route">Preferred route
-        <select id="install-route">
-          <option value="computer">Computer-assisted sideload</option>
-          <option value="ota">Already-signed OTA installation</option>
-          <option value="safari">Safari-only, no signed app or external signer</option>
-        </select>
-      </label>
-      <button id="route-check" class="primary" type="button">Check route requirements <span>→</span></button>
-      <div id="route-result" class="result" role="status" aria-live="polite">
-        <span class="result-dot"></span>
-        <div><b>Choose a route to inspect requirements</b><p>We'll show what is actually needed before any installation attempt.</p></div>
-      </div>
-      <div class="integrity-box">
-        <b>Official Phoenix V6 package integrity</b>
-        <p>SHA-256 published by the Phoenix project for <code>Phoenix6.ipa</code>:</p>
-        <code class="checksum">d7e5e84e4081b6e138d2f3ed5bb68ff944164e7483a9962c32b08b37e57fa161</code>
-        <p class="small-note">Only trust a package whose hash matches the official project value. A matching hash proves file integrity, not that an installation certificate is valid.</p>
-      </div>
-      <div class="source-links"><a href="https://phoenixpwn.com/" target="_blank" rel="noopener">Official Phoenix download + instructions ↗</a></div>
-    </section>
+    <p class="notice"><b>Research build:</b> The Run control currently performs a local compatibility check only. It does not contain Carbon's exploit, execute a jailbreak, install Cydia, or modify iOS. A compatible and independently reviewed on-device engine is not connected.</p>
 
-    <section class="grid">
-      <article class="mini-card">
-        <span class="number">03</span>
-        <h3>Device guidance</h3>
-        <p>Clear instructions for identifying the model, firmware and supported maintenance path.</p>
-      </article>
-      <article class="mini-card">
-        <span class="number">04</span>
-        <h3>Engine status</h3>
-        <p>No jailbreak engine is connected in this milestone. This page does not run an exploit or modify iOS.</p>
-      </article>
-      <article class="mini-card">
-        <span class="number">05</span>
-        <h3>Recovery notes</h3>
-        <p>Restoration and recovery guidance will remain separate from any jailbreak operation.</p>
-      </article>
-    </section>
-
-    <section class="notice">
-      <b>Engineering note</b>
-      <p>Cloudflare hosts this interface; it does not supply an iOS exploit. A compatible, reviewed on-device execution method is still required before any jailbreak operation can be offered. This version performs browser-side identification only.</p>
-    </section>
+    <footer>
+      <span>KOASTA TECHNOLOGIES</span>
+      <a href="https://carbon.sep.lol/" target="_blank" rel="noopener">Carbon reference ↗</a>
+      <a href="https://ios.cfw.guide/using-carbon/" target="_blank" rel="noopener">Compatibility guide ↗</a>
+    </footer>
   </main>
-
-  <footer><span>KOASTA TECHNOLOGIES</span><span>Built for responsible device research</span></footer>
   <script src="/app.js"></script>
 </body>
 </html>

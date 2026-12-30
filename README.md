@@ -2,7 +2,7 @@
 
 A browser-first legacy iOS device information and maintenance workspace, hosted as a static site on Cloudflare Pages.
 
-## Current milestone — V1.3
+## Current milestone — V1.4
 
 - Local Safari/browser environment detection.
 - Reads the browser user-agent for the iPad family and an iOS version where available.
@@ -41,3 +41,13 @@ Cloudflare hosts the interface; it does not provide an iOS exploit. A compatible
 ## V1.3 safety and status
 
 The hardware profile is user-confirmed, not read directly from Safari. The Phoenix readiness assessment is informational and does not install, sign, launch, or execute Phoenix. Phoenix is a semi-untethered jailbreak; users should back up their device and verify the current official project instructions before any installation. The dashboard does not bypass Apple ID verification, certificate trust, Activation Lock, or code signing.
+
+
+## V1.4 installation planner
+
+- Compares the documented computer-assisted sideload path, an already-signed OTA distribution path, and a Safari-only unsigned path.
+- Explains that an OTA manifest does not sign an IPA and that the app must already carry a valid signature and provisioning profile.
+- Displays the SHA-256 value published by the official Phoenix project for Phoenix6.ipa: `d7e5e84e4081b6e138d2f3ed5bb68ff944164e7483a9962c32b08b37e57fa161`.
+- Does not host, modify, sign, install, or execute Phoenix. It does not request Apple ID credentials or recommend unverified certificates.
+
+The official Phoenix instructions currently document using a computer and Cydia Impactor to install the IPA. The no-computer OTA route is conditional on a valid signed distribution already existing; no currently trusted active Phoenix OTA certificate is verified by this project.

@@ -8,9 +8,10 @@ A compact Safari-first legacy iOS compatibility workspace hosted as a static sit
 - Added a prominent Run control and a manual target profile for legacy devices where Safari does not expose reliable hardware details.
 - Accepts the selected device and firmware profile independently of Safari's hardware-identification limits.
 - Shows browser detection and jailbreak-engine connection status as separate fields.
+- Adds non-invasive JavaScript runtime feature checks (typed arrays, ArrayBuffer/DataView, WebGL, WebAssembly, and Web Audio).
 - Kept the page compatible with older Safari DOM APIs.
 - Removed Phoenix-specific installation messaging from the primary workflow.
-- The Run control accepts the user-selected target profile for the research session. It does not execute a jailbreak; engine connection status is displayed separately. It does not execute a jailbreak, install Cydia, or modify iOS.
+- The Run control accepts the user-selected target profile and runs non-invasive browser feature checks. It does not execute a jailbreak; engine connection status is displayed separately. It does not execute a jailbreak, install Cydia, or modify iOS.
 
 ## Research scope
 

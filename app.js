@@ -101,5 +101,45 @@
   });
 
   byId('check').addEventListener('click', checkCompatibility);
+
+  byId('confirm-hardware').addEventListener('change', function () {
+    byId('hardware-status').textContent = this.checked
+      ? 'User-confirmed profile. Safari itself cannot independently read the internal identifier.'
+      : 'Profile is a working assumption until you confirm it on the iPad.';
+  });
+
+  byId('engine-check').addEventListener('click', function () {
+    var selectedVersion = iosSelect.value === 'auto' ? detectEnvironment().iosVersion : iosSelect.value;
+    var modelMatches = deviceSelect.value === 'ipad21';
+    var firmwareMatches = selectedVersion === '9.3.5' || selectedVersion === '9.3.6';
+    var hardwareConfirmed = byId('confirm-hardware').checked;
+
+    while (byId('engine-result').firstChild) {
+      byId('engine-result').removeChild(byId('engine-result').firstChild);
+    }
+
+    var dot = document.createElement('span');
+    dot.className = 'result-dot ' + (modelMatches && firmwareMatches && hardwareConfirmed ? 'success' : 'warning');
+    var content = document.createElement('div');
+    var heading = document.createElement('b');
+    var paragraph = document.createElement('p');
+
+    if (modelMatches && firmwareMatches && hardwareConfirmed) {
+      heading.textContent = 'Phoenix compatibility match — installation still blocked';
+      paragraph.textContent = 'Your manually confirmed profile matches the documented Phoenix target. The signed Phoenix app is not installed, and this browser cannot sign or install the jailbreak app. No exploit was run.';
+    } else if (modelMatches && firmwareMatches) {
+      heading.textContent = 'Likely compatibility match — confirm the hardware';
+      paragraph.textContent = 'The selected model and firmware match Phoenix research support. Confirm the model in Settings > General > About before proceeding. The signed app is not installed.';
+    } else {
+      heading.textContent = 'Target profile needs correction';
+      paragraph.textContent = 'Select iPad 2 Wi-Fi (iPad2,1) and iOS 9.3.5 or 9.3.6 to assess the Phoenix target. No jailbreak operation was attempted.';
+    }
+
+    heading.textContent = heading.textContent;
+    content.appendChild(heading);
+    content.appendChild(paragraph);
+    byId('engine-result').appendChild(dot);
+    byId('engine-result').appendChild(content);
+  });
   detectEnvironment();
 }());

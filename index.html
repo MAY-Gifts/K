@@ -14,7 +14,7 @@
       <span class="mark">K</span>
       <span>KOASTA <b>iDevice Web</b></span>
     </a>
-    <span class="version">V1.3 · HARDWARE + ENGINE</span>
+    <span class="version">V1.4 · INSTALLATION PLANNER</span>
   </header>
 
   <main>
@@ -116,6 +116,36 @@
         <div><b>Engine not installed</b><p>Compatibility is not the same as installation. No jailbreak has been attempted.</p></div>
       </div>
       <div class="source-links"><a href="https://phoenixpwn.com/" target="_blank" rel="noopener">Phoenix project ↗</a><a href="https://www.idownloadblog.com/2021/03/22/phoenix-jailbreak-for-ios-9-3-5-9-3-6-updated-to-v6-with-improvements/" target="_blank" rel="noopener">Phoenix V6 notes ↗</a></div>
+    </section>
+
+    <section class="panel install-panel" aria-labelledby="install-heading">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">05 / SIGNING + INSTALLATION</p>
+          <h2 id="install-heading">Choose an installation route</h2>
+        </div>
+        <span class="tag">Prerequisite planner</span>
+      </div>
+      <p class="panel-intro">This planner explains what each route requires. It does not download, sign, install, or launch Phoenix.</p>
+      <label for="install-route">Preferred route
+        <select id="install-route">
+          <option value="computer">Computer-assisted sideload</option>
+          <option value="ota">Already-signed OTA installation</option>
+          <option value="safari">Safari-only, no signed app or external signer</option>
+        </select>
+      </label>
+      <button id="route-check" class="primary" type="button">Check route requirements <span>→</span></button>
+      <div id="route-result" class="result" role="status" aria-live="polite">
+        <span class="result-dot"></span>
+        <div><b>Choose a route to inspect requirements</b><p>We'll show what is actually needed before any installation attempt.</p></div>
+      </div>
+      <div class="integrity-box">
+        <b>Official Phoenix V6 package integrity</b>
+        <p>SHA-256 published by the Phoenix project for <code>Phoenix6.ipa</code>:</p>
+        <code class="checksum">d7e5e84e4081b6e138d2f3ed5bb68ff944164e7483a9962c32b08b37e57fa161</code>
+        <p class="small-note">Only trust a package whose hash matches the official project value. A matching hash proves file integrity, not that an installation certificate is valid.</p>
+      </div>
+      <div class="source-links"><a href="https://phoenixpwn.com/" target="_blank" rel="noopener">Official Phoenix download + instructions ↗</a></div>
     </section>
 
     <section class="grid">

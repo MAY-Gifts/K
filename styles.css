@@ -39,3 +39,9 @@ footer{display:flex;justify-content:center;gap:17px;flex-wrap:wrap;margin-top:28
 footer a{color:var(--muted);text-decoration:none;letter-spacing:0}
 footer a:hover{color:var(--text)}
 @media(min-width:700px){.shell{padding-top:48px}.intro{padding-top:48px}.run-area{padding:28px 26px 22px}}
+
+.target-profile{margin-top:16px;padding:13px;text-align:left;background:#111318;border:1px solid var(--line);border-radius:8px}
+.profile-label{margin:0 0 10px;color:var(--muted);font-size:9px;letter-spacing:.16em}
+.target-profile label{display:block;margin:9px 0 5px;color:#c3c6ce;font-size:11px}
+.target-profile select{display:block;width:100%;min-height:40px;padding:8px 10px;border:1px solid #3a3e47;border-radius:6px;background:#1b1e24;color:var(--text);font:inherit;font-size:12px;-webkit-appearance:none}
+.profile-hint{margin:10px 0 0;color:var(--muted);font-size:10px;line-height:1.45}

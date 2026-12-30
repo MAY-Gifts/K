@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111713">
+  <meta name="theme-color" content="#101612">
+  <meta name="description" content="KOASTA iDevice Web — a browser-first legacy iOS device information and maintenance workspace.">
   <title>KOASTA iDevice Web</title>
   <link rel="stylesheet" href="/styles.css">
 </head>
@@ -13,68 +14,89 @@
       <span class="mark">K</span>
       <span>KOASTA <b>iDevice Web</b></span>
     </a>
-    <span class="version">V1 · EARLY ACCESS</span>
+    <span class="version">V1.1 · DEVICE CHECK</span>
   </header>
 
   <main>
     <section class="hero">
       <p class="eyebrow">LEGACY iOS TOOLKIT</p>
       <h1>Your device.<br><span>Your workflow.</span></h1>
-      <p class="intro">A browser-first workspace for identifying legacy Apple devices, checking compatibility and guiding supported maintenance workflows.</p>
-      <div class="status-line"><span class="pulse"></span> Compatibility workspace online</div>
+      <p class="intro">A browser-first workspace for identifying legacy Apple devices, checking firmware details and guiding supported maintenance workflows.</p>
+      <div class="status-line"><span class="pulse"></span> Browser workspace online</div>
+    </section>
+
+    <section class="panel environment-panel" aria-labelledby="environment-heading">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">01 / SAFARI ENVIRONMENT</p>
+          <h2 id="environment-heading">What can this browser see?</h2>
+        </div>
+        <button id="rescan" class="quiet-button" type="button">Scan again ↻</button>
+      </div>
+      <p class="panel-intro">This check runs locally in Safari. It does not install anything or send device information to a server.</p>
+      <dl class="environment-list">
+        <div><dt>Device family</dt><dd id="detected-device">Checking…</dd></div>
+        <div><dt>Operating system</dt><dd id="detected-ios">Checking…</dd></div>
+        <div><dt>Browser</dt><dd id="detected-browser">Checking…</dd></div>
+        <div><dt>Screen size</dt><dd id="detected-screen">Checking…</dd></div>
+        <div><dt>Hardware identifier</dt><dd class="unknown" id="detected-hardware">Not exposed by Safari</dd></div>
+      </dl>
+      <p class="privacy-note"><span class="privacy-icon">◎</span> Local-only check · No telemetry · No device changes</p>
     </section>
 
     <section class="panel device-panel" aria-labelledby="device-heading">
       <div class="section-head">
         <div>
-          <p class="eyebrow">01 / DEVICE PROFILE</p>
-          <h2 id="device-heading">Check your device</h2>
+          <p class="eyebrow">02 / DEVICE PROFILE</p>
+          <h2 id="device-heading">Confirm your device</h2>
         </div>
-        <span class="tag">Local check</span>
+        <span class="tag">User confirmed</span>
       </div>
+      <p class="panel-intro">Safari can identify the iPad family and often the iOS version, but it cannot reliably read the exact model identifier. Confirm it below.</p>
       <div class="fields">
-        <label>Device model
+        <label for="device">Device model
           <select id="device">
             <option value="ipad21">iPad 2 Wi-Fi (iPad2,1)</option>
             <option value="other">Other / not sure</option>
           </select>
         </label>
-        <label>iOS version
+        <label for="ios">iOS version
           <select id="ios">
+            <option value="auto">Use detected version when available</option>
             <option value="9.3.5">iOS 9.3.5</option>
             <option value="9.3.6">iOS 9.3.6</option>
             <option value="other">Other / not sure</option>
           </select>
         </label>
       </div>
-      <button id="check" class="primary">Check compatibility <span>→</span></button>
+      <button id="check" class="primary" type="button">Check compatibility <span>→</span></button>
       <div id="result" class="result" role="status" aria-live="polite">
         <span class="result-dot"></span>
-        <div><b>Awaiting compatibility check</b><p>Select your model and iOS version, then run the check.</p></div>
+        <div><b>Awaiting compatibility check</b><p>Confirm your model and check the detected firmware details.</p></div>
       </div>
     </section>
 
     <section class="grid">
       <article class="mini-card">
-        <span class="number">02</span>
+        <span class="number">03</span>
         <h3>Device guidance</h3>
         <p>Clear instructions for identifying the model, firmware and supported maintenance path.</p>
       </article>
       <article class="mini-card">
-        <span class="number">03</span>
+        <span class="number">04</span>
         <h3>Engine status</h3>
-        <p>The jailbreak engine is not connected in this milestone. No exploit is run by this page.</p>
+        <p>No jailbreak engine is connected in this milestone. This page does not run an exploit or modify iOS.</p>
       </article>
       <article class="mini-card">
-        <span class="number">04</span>
+        <span class="number">05</span>
         <h3>Recovery notes</h3>
-        <p>Keep restoration and recovery guidance separate from any jailbreak operation.</p>
+        <p>Restoration and recovery guidance will remain separate from any jailbreak operation.</p>
       </article>
     </section>
 
     <section class="notice">
       <b>Engineering note</b>
-      <p>Cloudflare hosts this interface; it does not supply an iOS exploit. A compatible, audited on-device execution method is still required before any jailbreak button can safely be offered.</p>
+      <p>Cloudflare hosts this interface; it does not supply an iOS exploit. A compatible, reviewed on-device execution method is still required before any jailbreak operation can be offered. This version performs browser-side identification only.</p>
     </section>
   </main>
 

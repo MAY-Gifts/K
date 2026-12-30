@@ -14,7 +14,7 @@
       <span class="mark">K</span>
       <span>KOASTA <b>iDevice Web</b></span>
     </a>
-    <span class="version">V1.1 · DEVICE CHECK</span>
+    <span class="version">V1.3 · HARDWARE + ENGINE</span>
   </header>
 
   <main>
@@ -74,6 +74,48 @@
         <span class="result-dot"></span>
         <div><b>Awaiting compatibility check</b><p>Confirm your model and check the detected firmware details.</p></div>
       </div>
+    </section>
+
+    <section class="panel hardware-panel" aria-labelledby="hardware-heading">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">03 / HARDWARE IDENTIFICATION</p>
+          <h2 id="hardware-heading">Target hardware profile</h2>
+        </div>
+        <span class="tag">A5 · 32-bit</span>
+      </div>
+      <div class="hardware-facts">
+        <div><span>Device</span><b>iPad 2 Wi-Fi</b></div>
+        <div><span>Model identifier</span><b>iPad2,1</b></div>
+        <div><span>Model number</span><b>A1395</b></div>
+        <div><span>Processor</span><b>Apple A5 · ARMv7</b></div>
+        <div><span>Target firmware</span><b>iOS 9.3.5</b></div>
+      </div>
+      <label class="confirm-line"><input id="confirm-hardware" type="checkbox"> I checked Settings → General → About and confirm this is my device.</label>
+      <p id="hardware-status" class="inline-status">Profile is a working assumption until you confirm it on the iPad.</p>
+    </section>
+
+    <section class="panel engine-panel" aria-labelledby="engine-heading">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">04 / JAILBREAK ENGINE</p>
+          <h2 id="engine-heading">Phoenix V6 readiness</h2>
+        </div>
+        <span class="tag">Research match</span>
+      </div>
+      <p class="panel-intro">Phoenix is a semi-untethered jailbreak for supported 32-bit devices on iOS 9.3.5–9.3.6. This dashboard checks prerequisites; it does not contain or execute the Phoenix exploit.</p>
+      <div class="engine-steps">
+        <div><span class="step-state matched">✓</span><div><b>Device family</b><small>iPad 2 / A5 / 32-bit — supported target family</small></div></div>
+        <div><span class="step-state matched">✓</span><div><b>Firmware</b><small>iOS 9.3.5 — supported Phoenix firmware</small></div></div>
+        <div><span class="step-state pending">•</span><div><b>Signed Phoenix app</b><small>Not installed or verified on this iPad</small></div></div>
+        <div><span class="step-state pending">•</span><div><b>Installation signer</b><small>A valid signing route is still required</small></div></div>
+      </div>
+      <button id="engine-check" class="primary" type="button">Assess engine readiness <span>→</span></button>
+      <div id="engine-result" class="result" role="status" aria-live="polite">
+        <span class="result-dot"></span>
+        <div><b>Engine not installed</b><p>Compatibility is not the same as installation. No jailbreak has been attempted.</p></div>
+      </div>
+      <div class="source-links"><a href="https://phoenixpwn.com/" target="_blank" rel="noopener">Phoenix project ↗</a><a href="https://www.idownloadblog.com/2021/03/22/phoenix-jailbreak-for-ios-9-3-5-9-3-6-updated-to-v6-with-improvements/" target="_blank" rel="noopener">Phoenix V6 notes ↗</a></div>
     </section>
 
     <section class="grid">

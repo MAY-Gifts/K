@@ -19,7 +19,7 @@
       <p class="compat">iOS 8.0–9.3.6 · 32-bit devices</p>
       <h1>iDevice Web</h1>
       <p class="authors">A Safari-first legacy iOS research project</p>
-      <div class="build"><span class="online"></span> BUILD <b>b71e2c4-K</b></div>
+      <div class="build"><span class="online"></span> BUILD <b>c6d91a8-K</b></div>
     </section>
 
     <section class="run-area" aria-labelledby="run-title">
@@ -48,8 +48,19 @@
       <div class="detail-row"><span>Jailbreak engine</span><b id="engine">Not connected</b></div>
     </section>
 
+    <section class="diagnostics">
+      <h2>Runtime diagnostics</h2>
+      <p class="diag-intro">Safe feature checks only. These tests do not exploit vulnerabilities or change the device.</p>
+      <div class="detail-row"><span>JavaScript typed arrays</span><b id="diag-typed">Not tested</b></div>
+      <div class="detail-row"><span>ArrayBuffer / DataView</span><b id="diag-buffer">Not tested</b></div>
+      <div class="detail-row"><span>WebGL</span><b id="diag-webgl">Not tested</b></div>
+      <div class="detail-row"><span>WebAssembly</span><b id="diag-wasm">Not tested</b></div>
+      <div class="detail-row"><span>Web Audio</span><b id="diag-audio">Not tested</b></div>
+    </section>
+
     <section class="changelog">
       <h2>Changelog</h2>
+      <div class="change"><code>c6d91a8-K</code><span>Added legacy Safari runtime diagnostics</span></div>
       <div class="change"><code>b71e2c4-K</code><span>Simplified target acceptance and separated engine readiness</span></div>
       <div class="change"><code>9c42f10-K</code><span>Added manual target profile for older Safari detection</span></div>
       <div class="change"><code>8a7b36d-K</code><span>Carbon-inspired Safari-first interface refresh</span></div>

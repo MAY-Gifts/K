@@ -45,3 +45,8 @@ footer a:hover{color:var(--text)}
 .target-profile label{display:block;margin:9px 0 5px;color:#c3c6ce;font-size:11px}
 .target-profile select{display:block;width:100%;min-height:40px;padding:8px 10px;border:1px solid #3a3e47;border-radius:6px;background:#1b1e24;color:var(--text);font:inherit;font-size:12px;-webkit-appearance:none}
 .profile-hint{margin:10px 0 0;color:var(--muted);font-size:10px;line-height:1.45}
+
+.diagnostics{margin:22px 0 0;padding:14px 15px 5px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.diagnostics h2{margin:0 0 5px;font-size:14px;font-weight:650}
+.diag-intro{margin:0 0 9px;color:var(--muted);font-size:10px;line-height:1.45}
+.diagnostics .detail-row{padding:9px 0}

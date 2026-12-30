@@ -1,30 +1,43 @@
-(() => {
-  const $ = (selector) => document.querySelector(selector);
+(function () {
+  function byId(id) {
+    return document.getElementById(id);
+  }
 
-  const deviceSelect = $('#device');
-  const iosSelect = $('#ios');
-  const result = $('#result');
+  var deviceSelect = byId('device');
+  var iosSelect = byId('ios');
+  var result = byId('result');
 
   function detectEnvironment() {
-    const ua = navigator.userAgent || '';
-    const platform = navigator.platform || '';
-    const isIPad = /iPad/i.test(ua) || (platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    const isIPhoneOrIPod = /iPhone|iPod/i.test(ua);
-    const osMatch = ua.match(/OS (\d+[._]\d+(?:[._]\d+)?)/i);
-    const iosVersion = osMatch ? osMatch[1].replace(/_/g, '.') : null;
-    const isSafari = /Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS/i.test(ua);
-    const browser = isSafari ? 'Safari' : (/CriOS/i.test(ua) ? 'Chrome on iOS' : (/FxiOS/i.test(ua) ? 'Firefox on iOS' : (/EdgiOS/i.test(ua) ? 'Edge on iOS' : 'Browser not identified')));
-    const screenSize = window.screen ? window.screen.width + ' × ' + window.screen.height + ' px' : 'Unavailable';
+    var ua = navigator.userAgent || '';
+    var platform = navigator.platform || '';
+    var touchPoints = navigator.maxTouchPoints || 0;
+    var isIPad = /iPad/i.test(ua) || (platform === 'MacIntel' && touchPoints > 1);
+    var isIPhoneOrIPod = /iPhone|iPod/i.test(ua);
+    var osMatch = ua.match(/OS (\d+[._]\d+(?:[._]\d+)?)/i);
+    var iosVersion = osMatch ? osMatch[1].replace(/_/g, '.') : null;
+    var isSafari = /Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS/i.test(ua);
+    var browser = isSafari ? 'Safari' :
+      (/CriOS/i.test(ua) ? 'Chrome on iOS' :
+      (/FxiOS/i.test(ua) ? 'Firefox on iOS' :
+      (/EdgiOS/i.test(ua) ? 'Edge on iOS' : 'Browser not identified')));
+    var screenSize = window.screen ? window.screen.width + ' × ' + window.screen.height + ' px' : 'Unavailable';
+    var i;
+    var matchingOption = null;
 
-    $('#detected-device').textContent = isIPad ? 'iPad' : (isIPhoneOrIPod ? 'iPhone / iPod touch' : 'Not identified as an iPad');
-    $('#detected-ios').textContent = iosVersion ? 'iOS ' + iosVersion : 'Version not exposed';
-    $('#detected-browser').textContent = browser;
-    $('#detected-screen').textContent = screenSize;
-    $('#detected-hardware').textContent = 'Not exposed by Safari';
-    $('#detected-hardware').classList.add('unknown');
+    byId('detected-device').textContent = isIPad ? 'iPad' : (isIPhoneOrIPod ? 'iPhone / iPod touch' : 'Not identified as an iPad');
+    byId('detected-ios').textContent = iosVersion ? 'iOS ' + iosVersion : 'Version not exposed';
+    byId('detected-browser').textContent = browser;
+    byId('detected-screen').textContent = screenSize;
+    byId('detected-hardware').textContent = 'Not exposed by Safari';
+    byId('detected-hardware').className = 'unknown';
 
-    if (iosVersion && ['9.3.5', '9.3.6'].includes(iosVersion)) {
-      const matchingOption = Array.from(iosSelect.options).find((option) => option.value === iosVersion);
+    if (iosVersion === '9.3.5' || iosVersion === '9.3.6') {
+      for (i = 0; i < iosSelect.options.length; i++) {
+        if (iosSelect.options[i].value === iosVersion) {
+          matchingOption = iosSelect.options[i];
+          break;
+        }
+      }
       if (matchingOption) iosSelect.value = iosVersion;
     } else if (iosVersion) {
       iosSelect.value = 'other';
@@ -32,27 +45,34 @@
       iosSelect.value = 'auto';
     }
 
-    return { isIPad, iosVersion, browser, isSafari };
+    return { isIPad: isIPad, iosVersion: iosVersion, browser: browser, isSafari: isSafari };
   }
 
   function showResult(title, message, tone) {
-    result.replaceChildren();
-    const dot = document.createElement('span');
+    while (result.firstChild) {
+      result.removeChild(result.firstChild);
+    }
+
+    var dot = document.createElement('span');
     dot.className = 'result-dot' + (tone ? ' ' + tone : '');
-    const content = document.createElement('div');
-    const heading = document.createElement('b');
-    const paragraph = document.createElement('p');
+
+    var content = document.createElement('div');
+    var heading = document.createElement('b');
+    var paragraph = document.createElement('p');
+
     heading.textContent = title;
     paragraph.textContent = message;
-    content.append(heading, paragraph);
-    result.append(dot, content);
+    content.appendChild(heading);
+    content.appendChild(paragraph);
+    result.appendChild(dot);
+    result.appendChild(content);
   }
 
   function checkCompatibility() {
-    const environment = detectEnvironment();
-    const selectedVersion = iosSelect.value === 'auto' ? environment.iosVersion : iosSelect.value;
-    const targetModel = deviceSelect.value === 'ipad21';
-    const supportedVersion = ['9.3.5', '9.3.6'].includes(selectedVersion);
+    var environment = detectEnvironment();
+    var selectedVersion = iosSelect.value === 'auto' ? environment.iosVersion : iosSelect.value;
+    var targetModel = deviceSelect.value === 'ipad21';
+    var supportedVersion = selectedVersion === '9.3.5' || selectedVersion === '9.3.6';
 
     if (targetModel && supportedVersion) {
       showResult(
@@ -75,11 +95,11 @@
     }
   }
 
-  $('#rescan').addEventListener('click', () => {
+  byId('rescan').addEventListener('click', function () {
     detectEnvironment();
     showResult('Browser scan refreshed', 'The environment details above were read locally from this browser.', 'success');
   });
 
-  $('#check').addEventListener('click', checkCompatibility);
+  byId('check').addEventListener('click', checkCompatibility);
   detectEnvironment();
-})();
+}());

@@ -53,6 +53,32 @@
     setDiagnostic('diag-audio', environment.webAudio);
   }
 
+  function renderResearch(assessment) {
+    var host = byId('research-findings');
+    if (!host || !assessment) return;
+    while (host.firstChild) host.removeChild(host.firstChild);
+    for (var i = 0; i < assessment.findings.length; i++) {
+      var item = assessment.findings[i];
+      var row = document.createElement('div');
+      row.className = 'detail-row';
+      var title = document.createElement('span');
+      var state = document.createElement('b');
+      title.textContent = item.title;
+      state.textContent = item.state;
+      row.appendChild(title);
+      row.appendChild(state);
+      var note = document.createElement('p');
+      note.className = 'diag-intro';
+      note.textContent = item.summary + ' ' + item.boundary;
+      host.appendChild(row);
+      host.appendChild(note);
+    }
+    var conclusion = document.createElement('p');
+    conclusion.className = 'notice';
+    conclusion.textContent = assessment.conclusion;
+    host.appendChild(conclusion);
+  }
+
   function copyReport() {
     var lines = [
       'KOASTA iDevice diagnostic report',
@@ -61,6 +87,7 @@
       'Browser: ' + byId('browser').textContent,
       'Compatibility: ' + byId('compatibility').textContent,
       'Carbon evidence: ' + byId('carbon-evidence').textContent,
+      'Exploit pathway assessment: ' + (lastEngineResult && lastEngineResult.research ? lastEngineResult.research.conclusion : 'Not assessed'),
       'JavaScript typed arrays: ' + byId('diag-typed').textContent,
       'ArrayBuffer / DataView: ' + byId('diag-buffer').textContent,
       'WebGL: ' + byId('diag-webgl').textContent,
@@ -106,6 +133,7 @@
 
     lastEngineResult = window.KoastaEngine.initialize({ device: device, ios: ios });
     runDiagnostics(lastEngineResult.environment);
+    renderResearch(lastEngineResult.research);
 
     if (lastEngineResult.target.acceptedForResearch) {
       var compatibility = lastEngineResult.compatibility;
@@ -117,7 +145,7 @@
       var browserNote = detected.safari ?
         'Safari is detected.' :
         'Safari was not detected; open this page in Safari for the intended on-device workflow.';
-      showStatus('Compatibility research ready', 'The selected profile falls within Carbon’s documented target class. ' + browserNote + ' Carbon’s exploit source is not published in the material reviewed, so no exploit module is available here. No exploit was run.', '');
+      showStatus('Research assessment ready', 'The selected profile falls within Carbon’s documented target class. ' + browserNote + ' The exploit pathway is now separated into documented and unverified stages. No exploit was run.', '');
     } else {
       byId('compatibility').textContent = 'Profile incomplete';
       byId('carbon-evidence').textContent = 'Not matched';

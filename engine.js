@@ -1,7 +1,7 @@
 (function (global) {
   'use strict';
 
-  var VERSION = '0.2.0-compatibility';
+  var VERSION = '0.3.0-research';
 
   function detectEnvironment() {
     var ua = global.navigator && global.navigator.userAgent ? global.navigator.userAgent : '';
@@ -41,9 +41,10 @@
     options = options || {};
     var environment = detectEnvironment();
     var compatibility = assessTarget(options.device, options.ios);
+    var research = global.KoastaResearch ? global.KoastaResearch.getAssessment() : null;
     return {
       version: VERSION,
-      stage: 'compatibility-research-ready',
+      stage: 'exploit-chain-research-ready',
       exploitModule: 'not-integrated',
       bootstrap: 'not-integrated',
       untether: 'not-integrated',
@@ -53,8 +54,9 @@
         knownVersionProfile: !!compatibility.selectedProfileRecognized
       },
       compatibility: compatibility,
+      research: research,
       environment: environment,
-      message: 'Compatibility assessment complete. No exploit was run and no device state was changed.'
+      message: 'Exploit-chain research assessment complete. No exploit was run and no device state was changed.'
     };
   }
 

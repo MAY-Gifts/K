@@ -38,6 +38,29 @@
     box.appendChild(content);
   }
 
+  function setDiagnostic(id, ok) {
+    byId(id).textContent = ok ? 'Available' : 'Unavailable';
+  }
+
+  function runDiagnostics() {
+    var typed = typeof Uint8Array !== 'undefined' && typeof Int32Array !== 'undefined';
+    var buffer = typeof ArrayBuffer !== 'undefined' && typeof DataView !== 'undefined';
+    var webgl = false;
+    try {
+      var canvas = document.createElement('canvas');
+      if (canvas.getContext) {
+        webgl = !!(canvas.getContext('webgl') || canvas.getContext('experimental-webgl'));
+      }
+    } catch (ignore) {}
+    var wasm = typeof WebAssembly !== 'undefined';
+    var audio = typeof AudioContext !== 'undefined' || typeof webkitAudioContext !== 'undefined';
+    setDiagnostic('diag-typed', typed);
+    setDiagnostic('diag-buffer', buffer);
+    setDiagnostic('diag-webgl', webgl);
+    setDiagnostic('diag-wasm', wasm);
+    setDiagnostic('diag-audio', audio);
+  }
+
   var detected = inspectBrowser();
   updateProfile();
   byId('target-device').addEventListener('change', updateProfile);
@@ -48,7 +71,9 @@
     var device = byId('target-device').value;
     var ios = byId('target-ios').value;
     var supportedVersion = ios !== 'other' &&
-      (/^8\./.test(ios) || /^9\./.test(ios));
+      (/^8\\./.test(ios) || /^9\\./.test(ios));
+
+    runDiagnostics();
 
     if (device === 'ipad2' && supportedVersion) {
       byId('device').textContent = 'iPad 2 Wi-Fi (iPad2,1) — selected';
@@ -58,7 +83,7 @@
       var browserNote = detected.safari ?
         'Safari is detected.' :
         'Safari was not detected; open this page in Safari for the intended on-device workflow.';
-      showStatus('Target profile accepted', 'Your selected iPad 2 Wi-Fi and iOS ' + ios + ' profile is accepted for this research session. ' + browserNote + ' Jailbreak engine status is shown separately below.', '');
+      showStatus('Diagnostics complete', 'Target profile accepted. ' + browserNote + ' Runtime feature results are listed below. These checks are non-invasive; no exploit was run.', '');
     } else {
       byId('compatibility').textContent = 'Profile incomplete';
       showStatus('Select a supported target', 'Choose iPad 2 Wi-Fi and the iOS version displayed in Settings → General → About.', 'warning');

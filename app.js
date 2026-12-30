@@ -7,23 +7,19 @@
     var browser = safari ? 'Safari' :
       (/CriOS/i.test(ua) ? 'Chrome on iOS' :
       (/FxiOS/i.test(ua) ? 'Firefox on iOS' : 'Other / unknown'));
-    var match = ua.match(/(?:CPU (?:iPhone )?OS|iPhone OS|OS)\s*(\d+[._]\d+(?:[._]\d+)?)/i);
-    var detectedVersion = match ? match[1].replace(/_/g, '.') : 'Unknown';
-    var uaHasIPad = /iPad/i.test(ua);
-    var family = uaHasIPad ? 'iPad detected' :
-      (/iPhone|iPod/i.test(ua) ? 'iPhone / iPod detected' : 'Not identified automatically');
     byId('browser').textContent = browser;
-    return { browser: browser, safari: safari, detectedVersion: detectedVersion, family: family };
+    return { browser: browser, safari: safari };
   }
 
   function updateProfile() {
     var device = byId('target-device').value;
     var ios = byId('target-ios').value;
-    var deviceLabel = device === 'ipad2' ? 'iPad 2 Wi-Fi (iPad2,1) — selected' : 'Not confirmed';
-    var iosLabel = ios === 'other' ? 'Not confirmed' : 'iOS ' + ios + ' — selected';
-    byId('device').textContent = deviceLabel;
-    byId('ios').textContent = iosLabel;
+    byId('device').textContent = device === 'ipad2' ?
+      'iPad 2 Wi-Fi (iPad2,1) — selected' : 'Not selected';
+    byId('ios').textContent = ios === 'other' ?
+      'Not selected' : 'iOS ' + ios + ' — selected';
     byId('compatibility').textContent = 'Awaiting check';
+    byId('engine').textContent = 'Not connected';
   }
 
   function showStatus(title, message, kind) {
@@ -51,24 +47,21 @@
     detected = inspectBrowser();
     var device = byId('target-device').value;
     var ios = byId('target-ios').value;
-    var validVersion = ios !== 'other' && (
-      /^8\./.test(ios) || /^9\./.test(ios)
-    );
+    var supportedVersion = ios !== 'other' &&
+      (/^8\./.test(ios) || /^9\./.test(ios));
 
-    if (!detected.safari) {
-      byId('compatibility').textContent = 'Safari required';
-      showStatus('Open in Safari', 'This page is not detecting Safari. Open it in Safari on the iPad, then run the check again. No jailbreak was attempted.', 'warning');
-      return;
-    }
-
-    if (device === 'ipad2' && validVersion) {
-      byId('device').textContent = 'iPad 2 Wi-Fi (iPad2,1) — user confirmed';
-      byId('ios').textContent = 'iOS ' + ios + ' — user confirmed';
-      byId('compatibility').textContent = 'Target profile matches research range';
-      showStatus('Target profile confirmed', 'Safari is active and the manually selected iPad 2 / iOS ' + ios + ' profile is within this project’s legacy research range. The browser cannot verify the hardware model. No exploit was run and iOS was not changed.', 'warning');
+    if (device === 'ipad2' && supportedVersion) {
+      byId('device').textContent = 'iPad 2 Wi-Fi (iPad2,1) — selected';
+      byId('ios').textContent = 'iOS ' + ios + ' — selected';
+      byId('compatibility').textContent = 'Target profile accepted';
+      byId('engine').textContent = 'Not connected';
+      var browserNote = detected.safari ?
+        'Safari is detected.' :
+        'Safari was not detected; open this page in Safari for the intended on-device workflow.';
+      showStatus('Target profile accepted', 'Your selected iPad 2 Wi-Fi and iOS ' + ios + ' profile is accepted for this research session. ' + browserNote + ' Jailbreak engine status is shown separately below.', '');
     } else {
-      byId('compatibility').textContent = 'Needs manual review';
-      showStatus('Target needs review', 'Select the device and iOS version exactly as shown in Settings → General → About. This check does not identify hardware or run a jailbreak.', 'warning');
+      byId('compatibility').textContent = 'Profile incomplete';
+      showStatus('Select a supported target', 'Choose iPad 2 Wi-Fi and the iOS version displayed in Settings → General → About.', 'warning');
     }
   });
 }());

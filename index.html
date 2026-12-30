@@ -19,7 +19,7 @@
       <p class="compat">iOS 8.0–9.3.6 · 32-bit devices</p>
       <h1>iDevice Web</h1>
       <p class="authors">A Safari-first legacy iOS research project</p>
-      <div class="build"><span class="online"></span> BUILD <b>9c42f10-K</b></div>
+      <div class="build"><span class="online"></span> BUILD <b>b71e2c4-K</b></div>
     </section>
 
     <section class="run-area" aria-labelledby="run-title">
@@ -32,7 +32,7 @@
         <select id="target-device"><option value="ipad2" selected>iPad 2 Wi-Fi (iPad2,1)</option><option value="other">Other / not sure</option></select>
         <label for="target-ios">iOS version</label>
         <select id="target-ios"><option value="9.3.5" selected>iOS 9.3.5</option><option value="9.3.6">iOS 9.3.6</option><option value="9.3.4">iOS 9.3.4</option><option value="9.2">iOS 9.2</option><option value="8.4.1">iOS 8.4.1</option><option value="other">Other / not sure</option></select>
-        <p class="profile-hint">Confirm the values shown in Settings → General → About. This profile is user-selected, not hardware-verified.</p>
+        <p class="profile-hint">Choose the values shown in Settings → General → About. Safari detection is shown separately from this selected target.</p>
       </div>
       <div id="status" class="status" role="status" aria-live="polite">
         <span class="status-mark"></span>
@@ -45,17 +45,19 @@
       <div class="detail-row"><span>iOS version</span><b id="ios">Checking…</b></div>
       <div class="detail-row"><span>Browser</span><b id="browser">Checking…</b></div>
       <div class="detail-row"><span>Compatibility</span><b id="compatibility">Not checked</b></div>
+      <div class="detail-row"><span>Jailbreak engine</span><b id="engine">Not connected</b></div>
     </section>
 
     <section class="changelog">
       <h2>Changelog</h2>
+      <div class="change"><code>b71e2c4-K</code><span>Simplified target acceptance and separated engine readiness</span></div>
       <div class="change"><code>9c42f10-K</code><span>Added manual target profile for older Safari detection</span></div>
       <div class="change"><code>8a7b36d-K</code><span>Carbon-inspired Safari-first interface refresh</span></div>
       <div class="change"><code>V1.4</code><span>Removed the Phoenix installation planner from the primary experience</span></div>
       <div class="change"><code>V1.3</code><span>Added legacy device and firmware identification</span></div>
     </section>
 
-    <p class="notice"><b>Research build:</b> The Run control currently performs a local compatibility check only. It does not contain Carbon's exploit, execute a jailbreak, install Cydia, or modify iOS. A compatible and independently reviewed on-device engine is not connected.</p>
+    <p class="notice"><b>Engine status:</b> Compatibility selection is separate from jailbreak execution. The jailbreak engine is not connected in this build; no system changes are made.</p>
 
     <footer>
       <span>KOASTA TECHNOLOGIES</span>

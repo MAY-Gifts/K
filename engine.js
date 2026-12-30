@@ -1,14 +1,7 @@
 (function (global) {
   'use strict';
 
-  var VERSION = '0.1.0-foundation';
-  var KNOWN_IOS_PROFILES = {
-    '9.3.5': true,
-    '9.3.6': true,
-    '9.3.4': true,
-    '9.2': true,
-    '8.4.1': true
-  };
+  var VERSION = '0.2.0-compatibility';
 
   function detectEnvironment() {
     var ua = global.navigator && global.navigator.userAgent ? global.navigator.userAgent : '';
@@ -34,39 +27,41 @@
     };
   }
 
-  function validateTarget(device, ios) {
-    var knownVersion = !!KNOWN_IOS_PROFILES[String(ios)];
-    var recognizedDevice = device === 'ipad2';
-    return {
-      recognizedDevice: recognizedDevice,
-      knownVersionProfile: knownVersion,
-      acceptedForResearch: recognizedDevice && knownVersion,
-      note: recognizedDevice && knownVersion ?
-        'Known target profile selected; exploit compatibility is not established.' :
-        'Select a listed iPad 2 firmware profile.'
-    };
+  function assessTarget(device, ios) {
+    if (!global.KoastaCompatibility) {
+      return {
+        selectedProfileRecognized: false,
+        note: 'Compatibility manifest did not load.'
+      };
+    }
+    return global.KoastaCompatibility.assess(device, ios);
   }
 
   function initialize(options) {
     options = options || {};
     var environment = detectEnvironment();
-    var target = validateTarget(options.device, options.ios);
+    var compatibility = assessTarget(options.device, options.ios);
     return {
       version: VERSION,
-      stage: 'foundation-ready',
+      stage: 'compatibility-research-ready',
       exploitModule: 'not-integrated',
       bootstrap: 'not-integrated',
       untether: 'not-integrated',
-      target: target,
+      target: {
+        acceptedForResearch: !!compatibility.selectedProfileRecognized,
+        recognizedDevice: !!compatibility.target,
+        knownVersionProfile: !!compatibility.selectedProfileRecognized
+      },
+      compatibility: compatibility,
       environment: environment,
-      message: 'Engine foundation initialized. No exploit was run and no device state was changed.'
+      message: 'Compatibility assessment complete. No exploit was run and no device state was changed.'
     };
   }
 
   global.KoastaEngine = {
     version: VERSION,
     detectEnvironment: detectEnvironment,
-    validateTarget: validateTarget,
+    assessTarget: assessTarget,
     initialize: initialize
   };
 }(window));

@@ -21,7 +21,8 @@
     byId('ios').textContent = ios === 'other' ?
       'Not selected' : 'iOS ' + ios + ' — selected';
     byId('compatibility').textContent = 'Awaiting check';
-    byId('engine').textContent = 'Foundation ready · exploit absent';
+    byId('carbon-evidence').textContent = 'Not assessed';
+    byId('engine').textContent = 'Compatibility module ready · exploit absent';
   }
 
   function showStatus(title, message, kind) {
@@ -59,14 +60,15 @@
       'iOS profile: ' + byId('target-ios').value,
       'Browser: ' + byId('browser').textContent,
       'Compatibility: ' + byId('compatibility').textContent,
+      'Carbon evidence: ' + byId('carbon-evidence').textContent,
       'JavaScript typed arrays: ' + byId('diag-typed').textContent,
       'ArrayBuffer / DataView: ' + byId('diag-buffer').textContent,
       'WebGL: ' + byId('diag-webgl').textContent,
       'WebAssembly: ' + byId('diag-wasm').textContent,
       'Web Audio: ' + byId('diag-audio').textContent,
       'User agent: ' + (navigator.userAgent || 'Unavailable'),
-      'Jailbreak engine: ' + (lastEngineResult ? lastEngineResult.stage + ' / ' + lastEngineResult.exploitModule : 'foundation ready / exploit not integrated'),
-      'Engine version: ' + (lastEngineResult ? lastEngineResult.version : '0.1.0-foundation'),
+      'Engine version: ' + (lastEngineResult ? lastEngineResult.version : '0.2.0-compatibility'),
+      'Exploit module: not integrated',
       'No exploit was run; no device state was changed.'
     ];
     var field = document.createElement('textarea');
@@ -106,17 +108,20 @@
     runDiagnostics(lastEngineResult.environment);
 
     if (lastEngineResult.target.acceptedForResearch) {
-      byId('device').textContent = 'iPad 2 Wi-Fi (iPad2,1) — selected';
+      var compatibility = lastEngineResult.compatibility;
+      byId('device').textContent = compatibility.target.name + ' (' + compatibility.target.modelIdentifier + ') — selected';
       byId('ios').textContent = 'iOS ' + ios + ' — selected';
-      byId('compatibility').textContent = 'Research profile recognized';
-      byId('engine').textContent = 'Foundation ready · exploit absent';
+      byId('compatibility').textContent = 'Documented target class';
+      byId('carbon-evidence').textContent = 'Carbon lists 32-bit iOS 8.0–9.3.6';
+      byId('engine').textContent = 'Research manifest ready · exploit absent';
       var browserNote = detected.safari ?
         'Safari is detected.' :
         'Safari was not detected; open this page in Safari for the intended on-device workflow.';
-      showStatus('Engine foundation ready', 'Research profile recognized. ' + browserNote + ' The modular engine initialized successfully; exploit, bootstrap and untether modules are not integrated. No exploit was run.', '');
+      showStatus('Compatibility research ready', 'The selected profile falls within Carbon’s documented target class. ' + browserNote + ' Carbon’s exploit source is not published in the material reviewed, so no exploit module is available here. No exploit was run.', '');
     } else {
       byId('compatibility').textContent = 'Profile incomplete';
-      byId('engine').textContent = 'Foundation ready · awaiting target';
+      byId('carbon-evidence').textContent = 'Not matched';
+      byId('engine').textContent = 'Research manifest ready · awaiting target';
       showStatus('Select a supported target', 'Choose iPad 2 Wi-Fi and one of the listed firmware profiles shown in Settings → General → About.', 'warning');
     }
   });

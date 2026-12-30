@@ -19,13 +19,21 @@
       <p class="compat">iOS 8.0–9.3.6 · 32-bit devices</p>
       <h1>iDevice Web</h1>
       <p class="authors">A Safari-first legacy iOS research project</p>
-      <div class="build"><span class="online"></span> BUILD <b>8a7b36d-K</b></div>
+      <div class="build"><span class="online"></span> BUILD <b>9c42f10-K</b></div>
     </section>
 
     <section class="run-area" aria-labelledby="run-title">
       <p id="run-title" class="section-label">ON-DEVICE WORKSPACE</p>
       <button id="run" class="run-button" type="button">Run</button>
       <p class="hint">Open this page in Safari on your iOS device.</p>
+      <div class="target-profile" aria-label="Manual target profile">
+        <p class="profile-label">TARGET PROFILE</p>
+        <label for="target-device">Device</label>
+        <select id="target-device"><option value="ipad2" selected>iPad 2 Wi-Fi (iPad2,1)</option><option value="other">Other / not sure</option></select>
+        <label for="target-ios">iOS version</label>
+        <select id="target-ios"><option value="9.3.5" selected>iOS 9.3.5</option><option value="9.3.6">iOS 9.3.6</option><option value="9.3.4">iOS 9.3.4</option><option value="9.2">iOS 9.2</option><option value="8.4.1">iOS 8.4.1</option><option value="other">Other / not sure</option></select>
+        <p class="profile-hint">Confirm the values shown in Settings → General → About. This profile is user-selected, not hardware-verified.</p>
+      </div>
       <div id="status" class="status" role="status" aria-live="polite">
         <span class="status-mark"></span>
         <div><b>Ready</b><p>Browser check has not been started.</p></div>
@@ -41,6 +49,7 @@
 
     <section class="changelog">
       <h2>Changelog</h2>
+      <div class="change"><code>9c42f10-K</code><span>Added manual target profile for older Safari detection</span></div>
       <div class="change"><code>8a7b36d-K</code><span>Carbon-inspired Safari-first interface refresh</span></div>
       <div class="change"><code>V1.4</code><span>Removed the Phoenix installation planner from the primary experience</span></div>
       <div class="change"><code>V1.3</code><span>Added legacy device and firmware identification</span></div>

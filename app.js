@@ -8,7 +8,7 @@
       (/CriOS/i.test(ua) ? 'Chrome on iOS' :
       (/FxiOS/i.test(ua) ? 'Firefox on iOS' : 'Other / unknown'));
     byId('browser').textContent = browser;
-    return { browser: browser, safari: safari };
+    return { browser: browser, safari: safari, userAgent: ua };
   }
 
   function updateProfile() {
@@ -61,10 +61,43 @@
     setDiagnostic('diag-audio', audio);
   }
 
+  function copyReport() {
+    var lines = [
+      'KOASTA iDevice diagnostic report',
+      'Device profile: ' + byId('target-device').value,
+      'iOS profile: ' + byId('target-ios').value,
+      'Browser: ' + byId('browser').textContent,
+      'Compatibility: ' + byId('compatibility').textContent,
+      'JavaScript typed arrays: ' + byId('diag-typed').textContent,
+      'ArrayBuffer / DataView: ' + byId('diag-buffer').textContent,
+      'WebGL: ' + byId('diag-webgl').textContent,
+      'WebAssembly: ' + byId('diag-wasm').textContent,
+      'Web Audio: ' + byId('diag-audio').textContent,
+      'User agent: ' + (navigator.userAgent || 'Unavailable'),
+      'Jailbreak engine: not connected; no exploit was run.'
+    ];
+    var field = document.createElement('textarea');
+    field.value = lines.join('\n');
+    field.setAttribute('readonly', 'readonly');
+    field.style.position = 'absolute';
+    field.style.left = '-9999px';
+    document.body.appendChild(field);
+    field.select();
+    var copied = false;
+    try { copied = document.execCommand('copy'); } catch (ignore) {}
+    document.body.removeChild(field);
+    if (copied) {
+      showStatus('Report copied', 'Paste the diagnostic report into this chat so we can inspect the Safari environment.', '');
+    } else {
+      showStatus('Copy unavailable', 'This Safari build did not confirm copying. You can still send the visible diagnostic values manually.', 'warning');
+    }
+  }
+
   var detected = inspectBrowser();
   updateProfile();
   byId('target-device').addEventListener('change', updateProfile);
   byId('target-ios').addEventListener('change', updateProfile);
+  byId('copy-report').addEventListener('click', copyReport);
 
   byId('run').addEventListener('click', function () {
     detected = inspectBrowser();

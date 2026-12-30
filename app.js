@@ -70,8 +70,7 @@
     detected = inspectBrowser();
     var device = byId('target-device').value;
     var ios = byId('target-ios').value;
-    var supportedVersion = ios !== 'other' &&
-      (/^8\\./.test(ios) || /^9\\./.test(ios));
+    var supportedVersion = /^(8|9)\./.test(String(ios));
 
     runDiagnostics();
 

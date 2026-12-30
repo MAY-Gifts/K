@@ -2,14 +2,17 @@
 
 A browser-first legacy iOS device information and maintenance workspace, hosted as a static site on Cloudflare Pages.
 
-## Current milestone — V1.2
+## Current milestone — V1.3
 
 - Local Safari/browser environment detection.
 - Reads the browser user-agent for the iPad family and an iOS version where available.
 - Shows browser family and screen dimensions.
 - Uses legacy DOM methods for compatibility with older Safari versions.
 - Keeps exact hardware identifier confirmation manual: Safari does not expose a reliable `iPad2,1` identifier to ordinary web pages.
-- Compatibility messaging is informational only. No exploit, jailbreak payload, or device modification is included.
+- Hardware profile panel for the manually confirmed iPad 2 Wi-Fi (iPad2,1 / A1395 / A5 / ARMv7) target.
+- Phoenix V6 readiness assessment for the documented 32-bit iOS 9.3.5–9.3.6 support range.
+- Separates compatibility from signing, installation and actual jailbreak execution.
+- No exploit, jailbreak payload, signing service, or device modification is included.
 
 ## Initial research target
 
@@ -33,3 +36,8 @@ Cloudflare Pages should publish the root-level `index.html`, `app.js`, and `styl
 ## Technical boundary
 
 Cloudflare hosts the interface; it does not provide an iOS exploit. A compatible, reviewed on-device execution method is required before a jailbreak operation can be offered. The current site performs browser-side environment identification only. Do not describe the compatibility check as proof that a jailbreak will work.
+
+
+## V1.3 safety and status
+
+The hardware profile is user-confirmed, not read directly from Safari. The Phoenix readiness assessment is informational and does not install, sign, launch, or execute Phoenix. Phoenix is a semi-untethered jailbreak; users should back up their device and verify the current official project instructions before any installation. The dashboard does not bypass Apple ID verification, certificate trust, Activation Lock, or code signing.

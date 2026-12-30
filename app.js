@@ -11,6 +11,8 @@
     return { browser: browser, safari: safari, userAgent: ua };
   }
 
+  var lastEngineResult = null;
+
   function updateProfile() {
     var device = byId('target-device').value;
     var ios = byId('target-ios').value;
@@ -19,7 +21,7 @@
     byId('ios').textContent = ios === 'other' ?
       'Not selected' : 'iOS ' + ios + ' — selected';
     byId('compatibility').textContent = 'Awaiting check';
-    byId('engine').textContent = 'Not connected';
+    byId('engine').textContent = 'Foundation ready · exploit absent';
   }
 
   function showStatus(title, message, kind) {
@@ -42,23 +44,12 @@
     byId(id).textContent = ok ? 'Available' : 'Unavailable';
   }
 
-  function runDiagnostics() {
-    var typed = typeof Uint8Array !== 'undefined' && typeof Int32Array !== 'undefined';
-    var buffer = typeof ArrayBuffer !== 'undefined' && typeof DataView !== 'undefined';
-    var webgl = false;
-    try {
-      var canvas = document.createElement('canvas');
-      if (canvas.getContext) {
-        webgl = !!(canvas.getContext('webgl') || canvas.getContext('experimental-webgl'));
-      }
-    } catch (ignore) {}
-    var wasm = typeof WebAssembly !== 'undefined';
-    var audio = typeof AudioContext !== 'undefined' || typeof webkitAudioContext !== 'undefined';
-    setDiagnostic('diag-typed', typed);
-    setDiagnostic('diag-buffer', buffer);
-    setDiagnostic('diag-webgl', webgl);
-    setDiagnostic('diag-wasm', wasm);
-    setDiagnostic('diag-audio', audio);
+  function runDiagnostics(environment) {
+    setDiagnostic('diag-typed', environment.typedArrays);
+    setDiagnostic('diag-buffer', environment.arrayBuffer);
+    setDiagnostic('diag-webgl', environment.webgl);
+    setDiagnostic('diag-wasm', environment.webAssembly);
+    setDiagnostic('diag-audio', environment.webAudio);
   }
 
   function copyReport() {
@@ -74,7 +65,9 @@
       'WebAssembly: ' + byId('diag-wasm').textContent,
       'Web Audio: ' + byId('diag-audio').textContent,
       'User agent: ' + (navigator.userAgent || 'Unavailable'),
-      'Jailbreak engine: not connected; no exploit was run.'
+      'Jailbreak engine: ' + (lastEngineResult ? lastEngineResult.stage + ' / ' + lastEngineResult.exploitModule : 'foundation ready / exploit not integrated'),
+      'Engine version: ' + (lastEngineResult ? lastEngineResult.version : '0.1.0-foundation'),
+      'No exploit was run; no device state was changed.'
     ];
     var field = document.createElement('textarea');
     field.value = lines.join('\n');
@@ -103,22 +96,28 @@
     detected = inspectBrowser();
     var device = byId('target-device').value;
     var ios = byId('target-ios').value;
-    var supportedVersion = /^(8|9)\./.test(String(ios));
 
-    runDiagnostics();
+    if (!window.KoastaEngine) {
+      showStatus('Engine unavailable', 'The engine foundation script did not load. Refresh the page and try again.', 'warning');
+      return;
+    }
 
-    if (device === 'ipad2' && supportedVersion) {
+    lastEngineResult = window.KoastaEngine.initialize({ device: device, ios: ios });
+    runDiagnostics(lastEngineResult.environment);
+
+    if (lastEngineResult.target.acceptedForResearch) {
       byId('device').textContent = 'iPad 2 Wi-Fi (iPad2,1) — selected';
       byId('ios').textContent = 'iOS ' + ios + ' — selected';
-      byId('compatibility').textContent = 'Target profile accepted';
-      byId('engine').textContent = 'Not connected';
+      byId('compatibility').textContent = 'Research profile recognized';
+      byId('engine').textContent = 'Foundation ready · exploit absent';
       var browserNote = detected.safari ?
         'Safari is detected.' :
         'Safari was not detected; open this page in Safari for the intended on-device workflow.';
-      showStatus('Diagnostics complete', 'Target profile accepted. ' + browserNote + ' Runtime feature results are listed below. These checks are non-invasive; no exploit was run.', '');
+      showStatus('Engine foundation ready', 'Research profile recognized. ' + browserNote + ' The modular engine initialized successfully; exploit, bootstrap and untether modules are not integrated. No exploit was run.', '');
     } else {
       byId('compatibility').textContent = 'Profile incomplete';
-      showStatus('Select a supported target', 'Choose iPad 2 Wi-Fi and the iOS version displayed in Settings → General → About.', 'warning');
+      byId('engine').textContent = 'Foundation ready · awaiting target';
+      showStatus('Select a supported target', 'Choose iPad 2 Wi-Fi and one of the listed firmware profiles shown in Settings → General → About.', 'warning');
     }
   });
 }());

@@ -108,6 +108,45 @@
       : 'Profile is a working assumption until you confirm it on the iPad.';
   });
 
+  function showRouteResult(title, message, tone) {
+    var container = byId('route-result');
+    while (container.firstChild) container.removeChild(container.firstChild);
+    var dot = document.createElement('span');
+    dot.className = 'result-dot ' + (tone || 'warning');
+    var content = document.createElement('div');
+    var heading = document.createElement('b');
+    var paragraph = document.createElement('p');
+    heading.textContent = title;
+    paragraph.textContent = message;
+    content.appendChild(heading);
+    content.appendChild(paragraph);
+    container.appendChild(dot);
+    container.appendChild(content);
+  }
+
+  byId('route-check').addEventListener('click', function () {
+    var route = byId('install-route').value;
+    if (route === 'computer') {
+      showRouteResult(
+        'Most reliable documented route — external computer required',
+        'The Phoenix project documents downloading its IPA, signing and installing it with a computer-based sideloading tool over USB, then trusting the developer profile on the iPad. The official page currently names Cydia Impactor. This route still depends on a signing workflow and credentials accepted by that tool; we have not tested current tool compatibility.',
+        'warning'
+      );
+    } else if (route === 'ota') {
+      showRouteResult(
+        'Possible only with a currently valid signed distribution',
+        'An OTA manifest alone cannot sign an IPA. The app must already be signed with a valid provisioning profile and certificate. Enterprise certificates can be revoked, and we have not verified a trustworthy active Phoenix OTA distribution. Do not install unknown configuration profiles or certificates.',
+        'warning'
+      );
+    } else {
+      showRouteResult(
+        'Not a viable installation route by itself',
+        'Safari cannot create an Apple code signature, provision the app, or install an unsigned IPA as a trusted app. The Phoenix project documents a signed-app installation step. A website-only page cannot replace that requirement.',
+        'warning'
+      );
+    }
+  });
+
   byId('engine-check').addEventListener('click', function () {
     var selectedVersion = iosSelect.value === 'auto' ? detectEnvironment().iosVersion : iosSelect.value;
     var modelMatches = deviceSelect.value === 'ipad21';

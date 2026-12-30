@@ -2,7 +2,7 @@
 
 A compact Safari-first legacy iOS compatibility workspace hosted as a static site on Cloudflare Pages.
 
-## Current milestone — compatibility research (Stage 2)
+## Current milestone — exploit-chain research (Stage 3)
 
 - Replaced the Phoenix installation planner layout with a compact, single-column Safari-first interface inspired by the interaction pattern of Carbon.
 - Added a prominent Run control and a manual target profile for legacy devices where Safari does not expose reliable hardware details.
@@ -19,12 +19,21 @@ A compact Safari-first legacy iOS compatibility workspace hosted as a static sit
 - The foundation reports separate states for exploit, bootstrap, and untether modules; all remain unintegrated.
 - Initialization is diagnostic only. It does not execute a jailbreak, install Cydia, or modify iOS.
 
-## Stage 2 research findings
+## Stage 2 and Stage 3 research findings
 
 - Carbon is documented for 32-bit iOS devices running iOS 8.0–9.3.6, with a Safari-based workflow.
 - iPad 2 is explicitly listed in a separate compatibility report; the intended local target remains iPad2,1 / A1395 / Apple A5 / iOS 9.3.5.
 - Carbon's website source is reported as not open-source in the reviewed material. The repository does not contain Carbon's exploit implementation.
+- Apple's iOS 9.3.5 bulletin documents fixes for CVE-2016-4655, CVE-2016-4656 and CVE-2016-4657; do not assume these patched vulnerabilities are Carbon's iOS 9.3.5 chain.
+- The iocaste repository describes a separate untethered re-jailbreak for 32-bit iOS 9.3.5/9.3.6; it is a post-jailbreak component, not evidence of the initial Safari entry path.
 - Therefore, a profile match is research evidence only, not proof that an exploit is available or will work.
+
+## Stage 3 engineering changes
+
+- Added `research.js` with a four-part pathway assessment: browser-side entry, kernel privilege escalation, bootstrap, and untether.
+- The UI now renders each stage with an explicit evidence state and limitation.
+- `engine.js` consumes the assessment and reports `0.3.0-research`.
+- This is an evidence and architecture milestone, not exploit code. No exploit payloads are loaded or executed.
 
 ## Research scope
 
@@ -36,11 +45,11 @@ Reference:
 
 ## Next engineering stages
 
-1. Research and validate a documented exploit path for the exact A5 / iOS 9.3.5 target.
-2. Design a separately testable exploit adapter only after the underlying vulnerability and browser constraints are verified.
+1. Obtain reliable public documentation or source for Carbon's exact A5 / iOS 9.3.5 chain.
+2. Validate the relevant browser and privilege boundaries before designing any independent adapter.
 3. Investigate bootstrap and untether compatibility as independent modules.
 
-Do not treat a recognized target profile as proof of exploit compatibility. The current engine version is `0.1.0-foundation`.
+Do not treat a recognized target profile as proof of exploit compatibility. The current engine version is `0.3.0-research`.
 
 ## Important implementation boundary
 

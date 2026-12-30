@@ -1,22 +1,31 @@
 # KOASTA iDevice Web
 
-Cloudflare Pages starter for a browser-first legacy iOS device compatibility and jailbreak workflow.
+A browser-first legacy iOS device information and maintenance workspace, hosted as a static site on Cloudflare Pages.
 
-## Current scope
-- Target: iPad2,1 (iPad 2 Wi-Fi), iOS 9.3.5
-- Static frontend only; no exploit payload or jailbreak engine is included.
-- The compatibility checker is informational and does not claim to detect or jailbreak a device automatically.
+## Current milestone — V1.1
 
-## Deploy to Cloudflare Pages
-1. Push this folder to a GitHub repository, e.g. `MAY-Gifts/koasta-idevice-web`.
-2. In Cloudflare, open **Workers & Pages → Create → Pages → Connect to Git**.
-3. Select the repository and production branch (`main`).
-4. Framework preset: **None**.
-5. Build command: leave blank.
-6. Build output directory: `public`.
-7. Deploy.
+- Local Safari/browser environment detection.
+- Reads the browser user-agent for the iPad family and an iOS version where available.
+- Shows browser family and screen dimensions.
+- Keeps exact hardware identifier confirmation manual: Safari does not expose a reliable `iPad2,1` identifier to ordinary web pages.
+- Compatibility messaging is informational only. No exploit, jailbreak payload, or device modification is included.
 
-No Workers, D1 database, secrets, or external device service are required for this first UI milestone.
+## Initial research target
 
-## Important technical boundary
-A website cannot jailbreak an iPad merely by being hosted on Cloudflare. A compatible vulnerability and a target-device execution path are required. The current build is a safe frontend shell and compatibility guide. Do not add exploit code until its provenance, device scope, and safety have been reviewed.
+- Device: iPad 2 Wi-Fi
+- Hardware identifier: iPad2,1 (must be confirmed outside the browser)
+- Firmware: iOS 9.3.5; iOS 9.3.6 is listed as a nearby research version, not a promise of support.
+
+## Cloudflare Pages deployment
+
+This repository serves the site from its root:
+
+1. Connect `MAY-Gifts/K` to Cloudflare Pages.
+2. Framework preset: **None**.
+3. Build command: leave blank.
+4. Build output directory: `.` (repository root).
+5. Production branch: `main`.
+
+## Technical boundary
+
+Cloudflare hosts the interface; it does not provide an iOS exploit. A compatible, reviewed on-device execution method is required before a jailbreak operation can be offered. The current site performs browser-side environment identification only. Do not describe the compatibility check as proof that a jailbreak will work.

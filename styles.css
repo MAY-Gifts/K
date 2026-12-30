@@ -50,3 +50,6 @@ footer a:hover{color:var(--text)}
 .diagnostics h2{margin:0 0 5px;font-size:14px;font-weight:650}
 .diag-intro{margin:0 0 9px;color:var(--muted);font-size:10px;line-height:1.45}
 .diagnostics .detail-row{padding:9px 0}
+
+.copy-button{display:block;width:100%;min-height:42px;margin:12px 0 8px;border:1px solid #414651;border-radius:7px;background:#20242b;color:var(--text);font:inherit;font-size:11px;font-weight:650;cursor:pointer;-webkit-appearance:none}
+.copy-button:active{opacity:.78}

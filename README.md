@@ -6,10 +6,11 @@ A compact Safari-first legacy iOS compatibility workspace hosted as a static sit
 
 - Replaced the Phoenix installation planner layout with a compact, single-column Safari-first interface inspired by the interaction pattern of Carbon.
 - Added a prominent Run control and a manual target profile for legacy devices where Safari does not expose reliable hardware details.
-- Separates browser detection from the user-confirmed device and firmware profile; the page does not claim to verify the physical hardware.
+- Accepts the selected device and firmware profile independently of Safari's hardware-identification limits.
+- Shows browser detection and jailbreak-engine connection status as separate fields.
 - Kept the page compatible with older Safari DOM APIs.
 - Removed Phoenix-specific installation messaging from the primary workflow.
-- The Run control currently performs a local Safari check against the user-selected target profile only. It does not execute a jailbreak, install Cydia, or modify iOS.
+- The Run control accepts the user-selected target profile for the research session. It does not execute a jailbreak; engine connection status is displayed separately. It does not execute a jailbreak, install Cydia, or modify iOS.
 
 ## Research scope
 

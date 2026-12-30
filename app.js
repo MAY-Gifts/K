@@ -3,26 +3,27 @@
 
   function inspectBrowser() {
     var ua = navigator.userAgent || '';
-    var platform = navigator.platform || '';
-    var touchPoints = navigator.maxTouchPoints || 0;
-    var isIPad = /iPad/i.test(ua) || (platform === 'MacIntel' && touchPoints > 1);
-    var isIPhone = /iPhone|iPod/i.test(ua);
-    var match = ua.match(/OS (\\d+[._]\\d+(?:[._]\\d+)?)/i);
-    var version = match ? match[1].replace(/_/g, '.') : 'Unknown';
     var safari = /Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS/i.test(ua);
     var browser = safari ? 'Safari' :
       (/CriOS/i.test(ua) ? 'Chrome on iOS' :
       (/FxiOS/i.test(ua) ? 'Firefox on iOS' : 'Other / unknown'));
-    var family = isIPad ? 'iPad' : (isIPhone ? 'iPhone / iPod' : 'Not identified as iOS');
-    var targetVersion = version === '9.3.5' || version === '9.3.6' ||
-      /^8\\./.test(version) || /^9\\.[0-2](?:\\.|$)/.test(version);
-    var supported = (isIPad || isIPhone) && targetVersion;
-
-    byId('device').textContent = family;
-    byId('ios').textContent = version === 'Unknown' ? version : 'iOS ' + version;
+    var match = ua.match(/(?:CPU (?:iPhone )?OS|iPhone OS|OS)\s*(\d+[._]\d+(?:[._]\d+)?)/i);
+    var detectedVersion = match ? match[1].replace(/_/g, '.') : 'Unknown';
+    var uaHasIPad = /iPad/i.test(ua);
+    var family = uaHasIPad ? 'iPad detected' :
+      (/iPhone|iPod/i.test(ua) ? 'iPhone / iPod detected' : 'Not identified automatically');
     byId('browser').textContent = browser;
-    byId('compatibility').textContent = supported ? 'Within stated range' : 'Unconfirmed / outside range';
-    return { family: family, version: version, browser: browser, supported: supported, safari: safari };
+    return { browser: browser, safari: safari, detectedVersion: detectedVersion, family: family };
+  }
+
+  function updateProfile() {
+    var device = byId('target-device').value;
+    var ios = byId('target-ios').value;
+    var deviceLabel = device === 'ipad2' ? 'iPad 2 Wi-Fi (iPad2,1) — selected' : 'Not confirmed';
+    var iosLabel = ios === 'other' ? 'Not confirmed' : 'iOS ' + ios + ' — selected';
+    byId('device').textContent = deviceLabel;
+    byId('ios').textContent = iosLabel;
+    byId('compatibility').textContent = 'Awaiting check';
   }
 
   function showStatus(title, message, kind) {
@@ -41,17 +42,33 @@
     box.appendChild(content);
   }
 
-  var current = inspectBrowser();
+  var detected = inspectBrowser();
+  updateProfile();
+  byId('target-device').addEventListener('change', updateProfile);
+  byId('target-ios').addEventListener('change', updateProfile);
+
   byId('run').addEventListener('click', function () {
-    current = inspectBrowser();
-    if (!current.safari) {
-      showStatus('Open in Safari', 'For the intended legacy-device workflow, open this page in Safari on the iOS device. This check has not run a jailbreak.', 'warning');
+    detected = inspectBrowser();
+    var device = byId('target-device').value;
+    var ios = byId('target-ios').value;
+    var validVersion = ios !== 'other' && (
+      /^8\./.test(ios) || /^9\./.test(ios)
+    );
+
+    if (!detected.safari) {
+      byId('compatibility').textContent = 'Safari required';
+      showStatus('Open in Safari', 'This page is not detecting Safari. Open it in Safari on the iPad, then run the check again. No jailbreak was attempted.', 'warning');
       return;
     }
-    if (current.supported) {
-      showStatus('Compatibility check complete', 'This browser reports an iOS device in the stated 32-bit-era firmware range. KOASTA has no verified jailbreak engine connected yet, so no exploit was run and iOS was not changed.', 'warning');
+
+    if (device === 'ipad2' && validVersion) {
+      byId('device').textContent = 'iPad 2 Wi-Fi (iPad2,1) — user confirmed';
+      byId('ios').textContent = 'iOS ' + ios + ' — user confirmed';
+      byId('compatibility').textContent = 'Target profile matches research range';
+      showStatus('Target profile confirmed', 'Safari is active and the manually selected iPad 2 / iOS ' + ios + ' profile is within this project’s legacy research range. The browser cannot verify the hardware model. No exploit was run and iOS was not changed.', 'warning');
     } else {
-      showStatus('Device needs review', 'The browser could not confirm a supported iOS device and firmware combination. No jailbreak was attempted.', 'warning');
+      byId('compatibility').textContent = 'Needs manual review';
+      showStatus('Target needs review', 'Select the device and iOS version exactly as shown in Settings → General → About. This check does not identify hardware or run a jailbreak.', 'warning');
     }
   });
 }());

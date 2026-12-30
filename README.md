@@ -2,7 +2,7 @@
 
 A compact Safari-first legacy iOS compatibility workspace hosted as a static site on Cloudflare Pages.
 
-## Current milestone — Carbon-inspired interface refresh
+## Current milestone — engine foundation (Stage 1)
 
 - Replaced the Phoenix installation planner layout with a compact, single-column Safari-first interface inspired by the interaction pattern of Carbon.
 - Added a prominent Run control and a manual target profile for legacy devices where Safari does not expose reliable hardware details.
@@ -11,7 +11,11 @@ A compact Safari-first legacy iOS compatibility workspace hosted as a static sit
 - Adds non-invasive JavaScript runtime feature checks (typed arrays, ArrayBuffer/DataView, WebGL, WebAssembly, and Web Audio).
 - Kept the page compatible with older Safari DOM APIs.
 - Removed Phoenix-specific installation messaging from the primary workflow.
-- The Run control accepts the user-selected target profile and runs non-invasive browser feature checks. It does not execute a jailbreak; engine connection status is displayed separately. It does not execute a jailbreak, install Cydia, or modify iOS.
+- Added `engine.js`, a small ES5-compatible module designed for legacy Safari.
+- Added a stable engine API for environment detection, target-profile validation, and initialization.
+- Wired the Run control to initialize the engine and render its state and runtime capabilities.
+- The foundation reports separate states for exploit, bootstrap, and untether modules; all remain unintegrated.
+- Initialization is diagnostic only. It does not execute a jailbreak, install Cydia, or modify iOS.
 
 ## Research scope
 
@@ -21,9 +25,17 @@ Reference:
 - Carbon: https://carbon.sep.lol/
 - Usage guide: https://ios.cfw.guide/using-carbon/
 
+## Next engineering stages
+
+1. Research and validate a documented exploit path for the exact A5 / iOS 9.3.5 target.
+2. Design a separately testable exploit adapter only after the underlying vulnerability and browser constraints are verified.
+3. Investigate bootstrap and untether compatibility as independent modules.
+
+Do not treat a recognized target profile as proof of exploit compatibility. The current engine version is `0.1.0-foundation`.
+
 ## Important implementation boundary
 
-This repository does not contain Carbon's exploit implementation or a verified replacement. Recreating a website's appearance does not recreate its WebKit exploit chain. The Run button is deliberately honest and reports that no jailbreak engine is connected. Do not describe this milestone as a working jailbreak.
+This repository does not contain Carbon's exploit implementation or a verified replacement. Recreating a website's appearance does not recreate its WebKit exploit chain. The Run button initializes the engine foundation and reports that no exploit module is integrated. Do not describe this milestone as a working jailbreak.
 
 ## Cloudflare Pages
 
